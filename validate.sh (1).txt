@@ -1,0 +1,20 @@
+#!/bin/bash
+
+if helm plugin ls | awk '{print $1}' | grep -iq s3; then
+  echo plugin is present.
+else
+  echo installing helm s3 plugins ....
+  helm plugin install https://github.com/hypnoglow/helm-s3.git
+fi
+
+
+#repo url can be like https://<bucket_name>.s3.amazonaws.com/charts
+
+# adding repo 
+read -p "Enter repo name: " repo_name
+read -p "Enter repo url: " repo_url
+
+#read -p "Enter bucket name: " bucket_name
+#helm repo add ${repo_name} https://${bucket_name}.s3.amazonaws.com/charts     #when we use this plugins is not required to be present. 
+
+helm repo add ${repo_name} ${repo_url}
